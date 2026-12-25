@@ -62,7 +62,7 @@
 						</include>
 					</control>
 				</control>
-				<!-- MOVIES -->
+				<!-- PELICULAS -->
 				<control type="group" id="19000">
 					<visible>String.IsEqual(Container(9000).ListItem.Property(id),movies)</visible>
 					<include content="Visible_Right_Delayed">
@@ -72,12 +72,39 @@
 						<include>WidgetGroupListCommon</include>
 						<pagecontrol>19099</pagecontrol>
 						<include content="MovieWidgets" condition="!Skin.HasSetting(HomeMenuNoMoviesButton)" />
+						<include content="WidgetListPoster" condition="Library.HasContent(movies)">
+							<param name="content_path" value="videodb://recentlyaddedmovies/"/>
+							<param name="widget_header" value="MÁS RECIENTES"/>
+							<param name="widget_target" value="videos"/>
+							<param name="sortby" value="dateadded"/>
+							<param name="sortorder" value="descending"/>
+							<param name="limit" value="15"/>
+							<param name="list_id" value="19101"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(movies)">
+							<param name="content_path" value="videodb://movies/titles/"/>
+							<param name="widget_header" value="EN TENDENCIA"/>
+							<param name="widget_target" value="videos"/>
+							<param name="sortby" value="rating"/>
+							<param name="sortorder" value="descending"/>
+							<param name="limit" value="15"/>
+							<param name="list_id" value="19102"/>
+						</include>
 					</control>
+					<include content="ImageWidget" condition="!Library.HasContent(movies)">
+						<param name="left">50</param>
+						<param name="text_label" value="Configura tus widgets de PELÍCULAS (Más recientes y En tendencia) o agrega tu biblioteca."/>
+						<param name="button_label" value="CONFIGURAR WIDGETS"/>
+						<param name="button_onclick" value="ActivateWindow(skinsettings)"/>
+						<param name="button_id" value="19990"/>
+						<param name="visible" value="!Integer.IsGreater(Container(19001).NumItems,0)"/>
+						<param name="visible_2" value="false"/>
+					</include>
 					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
 						<param name="scrollbar_id" value="19099"/>
 					</include>
 				</control>
-				<!-- TV SHOWS -->
+				<!-- SERIES -->
 				<control type="group" id="22000">
 					<visible>String.IsEqual(Container(9000).ListItem.Property(id),tvshows)</visible>
 					<include content="Visible_Right_Delayed">
@@ -87,12 +114,39 @@
 						<include>WidgetGroupListCommon</include>
 						<pagecontrol>22099</pagecontrol>
 						<include content="TVShowWidgets" condition="!Skin.HasSetting(HomeMenuNoTVShowsButton)" />
+						<include content="WidgetListEpisodes" condition="Library.HasContent(tvshows)">
+							<param name="content_path" value="videodb://recentlyaddedepisodes/"/>
+							<param name="widget_header" value="MÁS RECIENTES"/>
+							<param name="widget_target" value="videos"/>
+							<param name="sortby" value="dateadded"/>
+							<param name="sortorder" value="descending"/>
+							<param name="limit" value="15"/>
+							<param name="list_id" value="22101"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(tvshows)">
+							<param name="content_path" value="videodb://tvshows/titles/"/>
+							<param name="widget_header" value="EN TENDENCIA"/>
+							<param name="widget_target" value="videos"/>
+							<param name="sortby" value="rating"/>
+							<param name="sortorder" value="descending"/>
+							<param name="limit" value="15"/>
+							<param name="list_id" value="22102"/>
+						</include>
 					</control>
+					<include content="ImageWidget" condition="!Library.HasContent(tvshows)">
+						<param name="left">50</param>
+						<param name="text_label" value="Configura tus widgets de SERIES (Más recientes y En tendencia) o agrega tu biblioteca."/>
+						<param name="button_label" value="CONFIGURAR WIDGETS"/>
+						<param name="button_onclick" value="ActivateWindow(skinsettings)"/>
+						<param name="button_id" value="22990"/>
+						<param name="visible" value="!Integer.IsGreater(Container(22001).NumItems,0)"/>
+						<param name="visible_2" value="false"/>
+					</include>
 					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
 						<param name="scrollbar_id" value="22099"/>
 					</include>
 				</control>
-				<!-- CUSTOM 1 -->
+				<!-- ANIME (CUSTOM 1) -->
 				<control type="group" id="23000">
 					<visible>String.IsEqual(Container(9000).ListItem.Property(id),custom1)</visible>
 					<include content="Visible_Right_Delayed">
@@ -103,6 +157,15 @@
 						<pagecontrol>23099</pagecontrol>
 						<include content="Custom1Widgets" condition="!Skin.HasSetting(HomeMenuNoCustom1Button)" />
 					</control>
+					<include content="ImageWidget">
+						<param name="left">50</param>
+						<param name="text_label" value="ANIME: Agrega tus listas de Más recientes y En tendencia en Ajustes del skin → Gestionar widgets → Custom 1."/>
+						<param name="button_label" value="CONFIGURAR ANIME"/>
+						<param name="button_onclick" value="RunScript(script.omegacoqui.helper,mode=manage_widgets&amp;cpath_setting=custom1.widget)"/>
+						<param name="button_id" value="23990"/>
+						<param name="visible" value="!Integer.IsGreater(Container(23001).NumItems,0)"/>
+						<param name="visible_2" value="false"/>
+					</include>
 					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
 						<param name="scrollbar_id" value="23099"/>
 					</include>
@@ -342,75 +405,29 @@
 						<param name="scrollbar_id" value="11010"/>
 					</include>
 				</control>
+				<!-- TV EN VIVO (sin filas de recientes ni tendencia) -->
 				<control type="group" id="12000">
 					<visible>String.IsEqual(Container(9000).ListItem.Property(id),livetv)</visible>
 					<include content="Visible_Right_Delayed">
 						<param name="id" value="livetv"/>
 					</include>
-					<control type="grouplist" id="12001">
-						<include>WidgetGroupListCommon</include>
-						<pagecontrol>12010</pagecontrol>
-						<include content="WidgetListCategory" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_categories_widget)">
-							<param name="content_path" value="pvr://tv/"/>
-							<param name="widget_header" value="$LOCALIZE[31148]"/>
-							<param name="list_id" value="12900"/>
-						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon">
-							<param name="content_path" value="pvr://channels/tv/*?view=lastplayed"/>
-							<param name="sortby" value="lastplayed"/>
-							<param name="sortorder" value="descending"/>
-							<param name="widget_header" value="$LOCALIZE[31016]"/>
-							<param name="item_limit" value="15"/>
-							<param name="list_id" value="12200"/>
-							<param name="info_update" value="5000"/>
-						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon">
-							<param name="content_path" value="pvr://recordings/tv/active?view=flat"/>
-							<param name="sortby" value="date"/>
-							<param name="sortorder" value="descending"/>
-							<param name="widget_header" value="$LOCALIZE[31015]"/>
-							<param name="item_limit" value="15"/>
-							<param name="list_id" value="12300"/>
-							<param name="label" value="$INFO[ListItem.Title]$INFO[ListItem.Date, (,)]"/>
-							<param name="label2" value="$VAR[SeasonEpisodeLabel]$INFO[ListItem.EpisodeName]"/>
-						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon">
-							<param name="content_path" value="pvr://timers/tv/timers/?view=hidedisabled"/>
-							<param name="sortorder" value="ascending"/>
-							<param name="sortby" value="date"/>
-							<param name="widget_header" value="$LOCALIZE[19040]"/>
-							<param name="widget_target" value="tvtimers"/>
-							<param name="item_limit" value="15"/>
-							<param name="list_id" value="12400"/>
-							<param name="label" value="$INFO[ListItem.Title]$INFO[ListItem.Date, (,)]"/>
-							<param name="label2" value="$VAR[SeasonEpisodeLabel]$INFO[ListItem.EpisodeName]"/>
-						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon">
-							<param name="content_path" value="pvr://channels/tv"/>
-							<param name="widget_header" value="$LOCALIZE[19173]"/>
-							<param name="widget_target" value="tvguide"/>
-							<param name="list_id" value="12500"/>
-							<param name="item_treshold" value="1"/>
-						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon">
-							<param name="content_path" value="pvr://search/tv/savedsearches"/>
-							<param name="sortorder" value="descending"/>
-							<param name="sortby" value="date"/>
-							<param name="widget_header" value="$LOCALIZE[19337]"/>
-							<param name="widget_target" value="tvsearch"/>
-							<param name="list_id" value="12600"/>
-						</include>
-					</control>
+					<include content="ImageWidget" condition="System.HasPVRAddon">
+						<param name="left">50</param>
+						<param name="text_label" value="TV EN VIVO"/>
+						<param name="button_label" value="ABRIR GUÍA DE TV"/>
+						<param name="button_onclick" value="ActivateWindow(TVGuide)"/>
+						<param name="button_id" value="12401"/>
+						<param name="visible" value="true"/>
+						<param name="visible_2" value="false"/>
+					</include>
 					<include content="ImageWidget" condition="!System.HasPVRAddon">
 						<param name="left">50</param>
-						<param name="text_label" value="$LOCALIZE[31143]" />
-						<param name="button_label" value="$LOCALIZE[31144]" />
+						<param name="text_label" value="TV EN VIVO: Instala o activa tu cliente PVR / IPTV para ver canales en vivo."/>
+						<param name="button_label" value="BUSCAR CLIENTE PVR"/>
 						<param name="button_onclick" value="ActivateWindow(addonbrowser,addons://default_binary_addons_source/kodi.pvrclient,return)"/>
 						<param name="button_id" value="12400"/>
-						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoTVButton)"/>
-					</include>
-					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
-						<param name="scrollbar_id" value="12010"/>
+						<param name="visible" value="true"/>
+						<param name="visible_2" value="false"/>
 					</include>
 				</control>
 				<control type="group" id="13000">
@@ -484,57 +501,49 @@
 						<param name="scrollbar_id" value="13010"/>
 					</include>
 				</control>
+				<!-- FAVORITOS -->
 				<control type="group" id="14000">
 					<visible>String.IsEqual(Container(9000).ListItem.Property(id),favorites)</visible>
 					<include content="Visible_Right_Delayed">
 						<param name="id" value="favorites"/>
 					</include>
-					<control type="panel" id="14100">
-						<left>33</left>
-						<top>0</top>
-						<right>0</right>
-						<bottom>0</bottom>
-						<onleft>9000</onleft>
-						<onright>9000</onright>
-						<onup>14100</onup>
-						<ondown>14100</ondown>
-						<preloaditems>2</preloaditems>
-						<scrolltime tween="cubic" easing="out">500</scrolltime>
-						<orientation>vertical</orientation>
+					<control type="grouplist" id="14001">
+						<include>WidgetGroupListCommon</include>
 						<pagecontrol>14010</pagecontrol>
-						<visible>Integer.IsGreater(Container(14100).NumItems,0) | Container(14100).IsUpdating</visible>
-						<itemlayout width="280" height="365">
-							<control type="group">
-								<top>130</top>
-								<include content="InfoWallMusicLayout">
-									<param name="fallback_image" value="DefaultFavourites.png" />
-									<param name="list_id" value="14100" />
-									<param name="focused" value="false" />
-								</include>
-							</control>
-						</itemlayout>
-						<focusedlayout width="280" height="365">
-							<control type="group">
-								<depth>DepthContentPopout</depth>
-								<top>130</top>
-								<include content="InfoWallMusicLayout">
-									<param name="fallback_image" value="DefaultFavourites.png" />
-									<param name="list_id" value="14100" />
-									<param name="focused" value="true" />
-								</include>
-							</control>
-						</focusedlayout>
-						<content>favourites://</content>
+						<include content="WidgetListSquare">
+							<param name="content_path" value="favourites://"/>
+							<param name="widget_header" value="TUS FAVORITOS"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="14100"/>
+							<param name="fallback_icon" value="DefaultFavourites.png"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(movies)">
+							<param name="content_path" value="videodb://recentlyaddedmovies/"/>
+							<param name="widget_header" value="MÁS RECIENTES"/>
+							<param name="widget_target" value="videos"/>
+							<param name="sortby" value="dateadded"/>
+							<param name="sortorder" value="descending"/>
+							<param name="limit" value="15"/>
+							<param name="list_id" value="14101"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(movies)">
+							<param name="content_path" value="videodb://movies/titles/"/>
+							<param name="widget_header" value="EN TENDENCIA"/>
+							<param name="widget_target" value="videos"/>
+							<param name="sortby" value="rating"/>
+							<param name="sortorder" value="descending"/>
+							<param name="limit" value="15"/>
+							<param name="list_id" value="14102"/>
+						</include>
 					</control>
 					<include content="ImageWidget">
-						<param name="text_label" value="$LOCALIZE[31025]" />
-						<param name="button_label" value="$LOCALIZE[31116]" />
+						<param name="text_label" value="FAVORITOS: Guarda tus películas, series o add-ons favoritos para verlos aquí."/>
+						<param name="button_label" value="ABRIR FAVORITOS"/>
 						<param name="left">50</param>
-						<param name="button_onclick" value=""/>
+						<param name="button_onclick" value="ActivateWindow(favouritesbrowser)"/>
 						<param name="button_id" value="5500"/>
-						<param name="visible" value="!Integer.IsGreater(Container(14100).NumItems,0) + !Container(14100).IsUpdating"/>
-						<param name="visible_1" value="false"/>
-						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoFavButton)"/>
+						<param name="visible" value="!Integer.IsGreater(Container(14100).NumItems,0) + !Container(14100).IsUpdating + !Library.HasContent(movies)"/>
+						<param name="visible_2" value="false"/>
 					</include>
 					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
 						<param name="scrollbar_id" value="14010"/>
@@ -842,150 +851,109 @@
 						<onup>700</onup>
 						<ondown>700</ondown>
 						<scrolltime tween="cubic" easing="out">500</scrolltime>
-						<focusedlayout height="95">
+						<focusedlayout height="100">
 							<control type="group">
 								<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
 							</control>
-							<!-- SideMenu Focused Icons -->
+							<!-- Escudo de PR (Focused) -->
+							<control type="image">
+								<include>FocusBounce</include>
+								<left>12</left>
+								<top>18</top>
+								<width>64</width>
+								<height>64</height>
+								<aspectratio>keep</aspectratio>
+								<texture>icons/pr_shield.png</texture>
+							</control>
 							<control type="label">
 								<include>FocusBounce</include>
-								<left>65</left>
+								<left>88</left>
 								<top>0</top>
-								<height>95</height>
-								<width>315</width>
+								<height>100</height>
+								<width>360</width>
 								<aligny>center</aligny>
 								<font>font45</font>
-								<textcolor>darkgrey</textcolor>
+								<textcolor>accent_color</textcolor>
 								<label>$INFO[ListItem.Label]</label>
 								<shadowcolor>text_shadow</shadowcolor>
 								<visible>ControlGroup(700).HasFocus</visible>
 							</control>
 							<control type="label">
 								<include>FocusBounce</include>
-								<left>65</left>
+								<left>88</left>
 								<top>0</top>
-								<height>95</height>
-								<width>315</width>
+								<height>100</height>
+								<width>360</width>
 								<aligny>center</aligny>
 								<font>font52_title</font>
 								<label>$INFO[ListItem.Label]</label>
-								<textcolor>unfocused_text</textcolor>
+								<textcolor>button_focus</textcolor>
 								<shadowcolor>text_shadow</shadowcolor>
 								<visible>!ControlGroup(700).HasFocus</visible>
 							</control>
 						</focusedlayout>
-						<itemlayout height="90">
+						<itemlayout height="92">
+							<!-- Escudo de PR (Unfocused) -->
+							<control type="image">
+								<left>20</left>
+								<top>22</top>
+								<width>48</width>
+								<height>48</height>
+								<aspectratio>keep</aspectratio>
+								<texture colordiffuse="CCFFFFFF">icons/pr_shield.png</texture>
+							</control>
 							<control type="label">
-								<left>65</left>
+								<left>88</left>
 								<top>0</top>
-								<height>95</height>
-								<width>315</width>
+								<height>92</height>
+								<width>360</width>
 								<aligny>center</aligny>
 								<font>font45</font>
-								<textcolor>darkgrey</textcolor>
+								<textcolor>unfocused_text</textcolor>
 								<label>$INFO[ListItem.Label]</label>
 								<shadowcolor>text_shadow</shadowcolor>
 							</control>
 						</itemlayout>
 						<content>
-							<!-- MOVIES 19000 -->
-							<include content="MoviesMainMenu" condition="!Skin.HasSetting(HomeMenuNoMoviesButton)" />
-							<!-- TVSHOWS 22000 -->
-							<include content="TVShowsMainMenu" condition="!Skin.HasSetting(HomeMenuNoTVShowsButton)" />
-							<!-- CUSTOM 1 23000 -->
-							<include content="Custom1MainMenu" condition="!Skin.HasSetting(HomeMenuNoCustom1Button)" />
-							<!-- CUSTOM 2 24000 -->
-							<include content="Custom2MainMenu" condition="!Skin.HasSetting(HomeMenuNoCustom2Button)" />
-							<!-- CUSTOM 3 25000 -->
-							<include content="Custom3MainMenu" condition="!Skin.HasSetting(HomeMenuNoCustom3Button)" />
 							<item>
-								<label>$LOCALIZE[2]</label>
-								<onclick>ActivateWindow(Music,root,return)</onclick>
-								<property name="menu_id">$NUMBER[7000]</property>
-								<thumb>icons/sidemenu/music.png</thumb>
-								<property name="id">music</property>
-								<visible>!Skin.HasSetting(HomeMenuNoMusicButton)</visible>
-							</item>
-							<item>
-								<label>$LOCALIZE[427]</label>
-								<onclick>PlayDisc</onclick>
-								<property name="menu_id">$NUMBER[21000]</property>
-								<thumb>icons/sidemenu/disc.png</thumb>
-								<property name="id">disc</property>
-								<visible>System.HasMediaDVD</visible>
-							</item>
-							<item>
-								<label>$LOCALIZE[20389]</label>
-								<property name="menu_id">$NUMBER[16000]</property>
-								<onclick>ActivateWindow(Videos,musicvideos,return)</onclick>
-								<thumb>icons/sidemenu/musicvideos.png</thumb>
-								<property name="id">musicvideos</property>
-								<visible>!Skin.HasSetting(HomeMenuNoMusicVideoButton)</visible>
-							</item>
-							<item>
-								<label>Live TV</label>
-								<property name="menu_id">$NUMBER[12000]</property>
-								<onclick>ActivateWindow(TVGuide)</onclick>
-								<thumb>icons/sidemenu/livetv.png</thumb>
-								<property name="id">livetv</property>
-								<visible>!Skin.HasSetting(HomeMenuNoTVButton)</visible>
-							</item>
-							<item>
-								<label>$LOCALIZE[19021]</label>
-								<property name="menu_id">$NUMBER[13000]</property>
-								<onclick>ActivateWindow(RadioChannels)</onclick>
-								<thumb>icons/sidemenu/radio.png</thumb>
-								<property name="id">radio</property>
-								<visible>!Skin.HasSetting(HomeMenuNoRadioButton)</visible>
-							</item>
-							<item>
-								<label>$LOCALIZE[15016]</label>
-								<property name="menu_id">$NUMBER[17000]</property>
-								<onclick>ActivateWindow(Games)</onclick>
-								<thumb>icons/sidemenu/games.png</thumb>
-								<property name="id">games</property>
-								<visible>System.GetBool(gamesgeneral.enable) + !Skin.HasSetting(HomeMenuNoGamesButton)</visible>
-							</item>
-							<item>
-								<label>$LOCALIZE[24001]</label>
-								<property name="menu_id">$NUMBER[8000]</property>
-								<onclick>ActivateWindow(1100)</onclick>
-								<thumb>icons/sidemenu/addons.png</thumb>
-								<property name="id">addons</property>
-								<visible>!Skin.HasSetting(HomeMenuNoProgramsButton)</visible>
-							</item>
-							<item>
-								<label>$LOCALIZE[1]</label>
-								<onclick>ActivateWindow(Pictures)</onclick>
-								<property name="menu_id">$NUMBER[4000]</property>
-								<thumb>icons/sidemenu/pictures.png</thumb>
-								<property name="id">pictures</property>
-								<visible>!Skin.HasSetting(HomeMenuNoPicturesButton)</visible>
-							</item>
-							<item>
-								<label>$LOCALIZE[3]</label>
-								<onclick>ActivateWindow(Videos,root)</onclick>
-								<property name="menu_id">$NUMBER[11000]</property>
-								<thumb>icons/sidemenu/videos.png</thumb>
-								<property name="id">video</property>
-								<visible>!Skin.HasSetting(HomeMenuNoVideosButton)</visible>
-							</item>
-							<item>
-								<label>$LOCALIZE[10134]</label>
+								<label>FAVORITOS</label>
 								<onclick>ActivateWindow(favouritesbrowser)</onclick>
 								<property name="menu_id">$NUMBER[14000]</property>
-								<thumb>icons/sidemenu/favourites.png</thumb>
+								<thumb>icons/pr_shield.png</thumb>
 								<property name="id">favorites</property>
 								<visible>!Skin.HasSetting(HomeMenuNoFavButton)</visible>
 							</item>
 							<item>
-								<label>$LOCALIZE[8]</label>
-								<onclick condition="!String.IsEmpty(Weather.Plugin)">ActivateWindow(Weather)</onclick>
-								<onclick condition="String.IsEmpty(Weather.Plugin)">ReplaceWindow(servicesettings,weather)</onclick>
-								<property name="menu_id">$NUMBER[15000]</property>
-								<thumb>icons/sidemenu/weather.png</thumb>
-								<property name="id">weather</property>
-								<visible>!Skin.HasSetting(HomeMenuNoWeatherButton)</visible>
+								<label>PELÍCULAS</label>
+								<onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+								<property name="menu_id">$NUMBER[19000]</property>
+								<thumb>icons/pr_shield.png</thumb>
+								<property name="id">movies</property>
+								<visible>!Skin.HasSetting(HomeMenuNoMoviesButton)</visible>
+							</item>
+							<item>
+								<label>SERIES</label>
+								<onclick>ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+								<property name="menu_id">$NUMBER[22000]</property>
+								<thumb>icons/pr_shield.png</thumb>
+								<property name="id">tvshows</property>
+								<visible>!Skin.HasSetting(HomeMenuNoTVShowsButton)</visible>
+							</item>
+							<item>
+								<label>TV EN VIVO</label>
+								<onclick>ActivateWindow(TVGuide)</onclick>
+								<property name="menu_id">$NUMBER[12000]</property>
+								<thumb>icons/pr_shield.png</thumb>
+								<property name="id">livetv</property>
+								<visible>!Skin.HasSetting(HomeMenuNoTVButton)</visible>
+							</item>
+							<item>
+								<label>ANIME</label>
+								<onclick>ActivateWindow(Videos,addons://sources/video/,return)</onclick>
+								<property name="menu_id">$NUMBER[23000]</property>
+								<thumb>icons/pr_shield.png</thumb>
+								<property name="id">custom1</property>
+								<visible>!Skin.HasSetting(HomeMenuNoCustom1Button)</visible>
 							</item>
 						</content>
 					</control>

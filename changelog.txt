@@ -1,3 +1,9 @@
+[B]OmegaCoqui v1.1.0[/B]
+- Nuevas 5 secciones principales en MAYÚSCULAS: FAVORITOS, PELÍCULAS, SERIES, TV EN VIVO y ANIME.
+- Escudo con la bandera de Puerto Rico (borde oro y brillo verde neón) en cada botón del menú principal.
+- Filas de widgets MÁS RECIENTES y EN TENDENCIA en FAVORITOS, PELÍCULAS, SERIES y espacio listo en ANIME.
+- Sección TV EN VIVO limpia (sin filas de recientes ni tendencia).
+
 [B]OmegaCoqui v1.0.0[/B]
 - Fork personalizado basado en FENtastic (Ivar Brandt) y Estuary.
 - Adaptado para Kodi 22 "Piers" (xbmc.gui 5.18.0).
