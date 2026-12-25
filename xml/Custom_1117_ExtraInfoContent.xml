@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
   <include name="Changelog">
-    <label>[B][COLOR accent_color]Version $INFO[System.AddonVersion(skin.fentastic)][/COLOR][/B]
+    <label>[B][COLOR accent_color]Version $INFO[System.AddonVersion(skin.omegacoqui)][/COLOR][/B]
 - Quick fix for landscape artwork
 
 [B][COLOR accent_color]Version 1.0.24[/COLOR][/B]
@@ -252,7 +252,7 @@ Click a menu item to toggle the display of a section on and off. This will show 
 
 That's it! You're all set to go. Enjoy the skin!
 
-If you would like to see a more detailed version of this Setup Guide, please visit my Github repo at https://github.com/ivarbrandt/skin.fentastic
+If you would like to see a more detailed version of this Setup Guide, please visit my Github repo at https://github.com/skibby1369/skin.omegacoqui
     </label>
   </include>
 </includes>

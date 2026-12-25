@@ -1,0 +1,7 @@
+[B]OmegaCoqui v1.0.0[/B]
+- Fork personalizado basado en FENtastic (Ivar Brandt) y Estuary.
+- Adaptado para Kodi 22 "Piers" (xbmc.gui 5.18.0).
+- Tema por defecto: Negro profundo, Verde Neón (#39FF14) y Oro (#FFD700).
+- Tema alternativo incluido: Oro Neón (colors/oro_neon.xml).
+- Nuevo icono y fondo (fanart) estilo Coquí neón.
+- Helper independiente incluido: script.omegacoqui.helper.

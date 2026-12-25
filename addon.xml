@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.fentastic" version="1.0.25" name="FENtastic"
-	provider-name="Ivar Brandt">
+<addon id="skin.omegacoqui" version="1.0.0" name="OmegaCoqui"
+	provider-name="skibby1369">
 	<requires>
-		<import addon="xbmc.gui" version="5.17.0" />
-		<import addon="script.fentastic.helper" />
+		<import addon="xbmc.gui" version="5.18.0" />
+		<import addon="script.omegacoqui.helper" />
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1440" aspect="4:3" default="false" folder="xml" />
@@ -18,8 +18,8 @@
 	<extension point="xbmc.addon.metadata">
 		<platform>all</platform>
 		<license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
-		<forum>http://forum.kodi.tv/</forum>
-		<source>https://github.com/xbmc/skin.estuary/</source>
+		<forum>https://github.com/skibby1369/skin.omegacoqui/issues</forum>
+		<source>https://github.com/skibby1369/skin.omegacoqui</source>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
@@ -27,11 +27,13 @@
 			<screenshot>resources/images/infopanel.jpg</screenshot>
 			<screenshot>resources/images/viewtypes1.jpg</screenshot>
 		</assets>
-		<summary lang="en_GB">FENtastic skin by Ivar Brandt (Estuary MOD)</summary>
-		<summary lang="en_NZ">FENtastic skin by Ivar Brandt (Estuary MOD)</summary>
-		<summary lang="en_US">FENtastic skin by Ivar Brandt (Estuary MOD)</summary>
-		<description lang="en_GB">FENtastic is a modified version of the default Estuary skin for Kodi Nexus. It is intended for use only with FEN.[CR][CR]See [B]CHANGELOG[/B] located in Skin settings » Extra info for latest changes.</description>
-		<description lang="en_NZ">FENtastic is a modified version of the default Estuary skin for Kodi Nexus. It is intended for use only with FEN.[CR][CR]See [B]CHANGELOG[/B] located in Skin settings » Extra info for latest changes.</description>
-		<description lang="en_US">FENtastic is a modified version of the default Estuary skin for Kodi Nexus. It is intended for use only with FEN.[CR][CR]See [B]CHANGELOG[/B] located in Skin settings » Extra info for latest changes.</description>
+		<summary lang="en_GB">OmegaCoqui skin for Kodi 22 (Negro, Verde Neon &amp; Oro)</summary>
+		<summary lang="en_US">OmegaCoqui skin for Kodi 22 (Black, Neon Green &amp; Gold)</summary>
+		<summary lang="es_ES">Skin OmegaCoqui para Kodi 22 (Negro, Verde Neón y Oro)</summary>
+		<summary lang="es_MX">Skin OmegaCoqui para Kodi 22 (Negro, Verde Neón y Oro)</summary>
+		<description lang="en_GB">OmegaCoqui is a custom fork of FENtastic (by Ivar Brandt, based on Estuary) adapted for Kodi 22 Piers with a black, neon green, and gold theme, custom Coqui artwork, and an alternate Oro Neon palette.</description>
+		<description lang="en_US">OmegaCoqui is a custom fork of FENtastic (by Ivar Brandt, based on Estuary) adapted for Kodi 22 Piers with a black, neon green, and gold theme, custom Coqui artwork, and an alternate Oro Neon palette.</description>
+		<description lang="es_ES">OmegaCoqui es un fork personalizado de FENtastic (por Ivar Brandt, basado en Estuary) adaptado para Kodi 22 Piers con tema negro, verde neón y oro, arte de Coquí y paleta alternativa Oro Neón.</description>
+		<description lang="es_MX">OmegaCoqui es un fork personalizado de FENtastic (por Ivar Brandt, basado en Estuary) adaptado para Kodi 22 Piers con tema negro, verde neón y oro, arte de Coquí y paleta alternativa Oro Neón.</description>
 	</extension>
 </addon>

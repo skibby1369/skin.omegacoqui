@@ -2110,7 +2110,7 @@
     <onright>$PARAM[list_id]</onright>
 		<onback>9000</onback>
     <onback>SetFocus($PARAM[list_id],0,absolute)</onback>
-    <onfocus>RunScript(script.fentastic.helper,mode=widget_monitor&amp;list_id=$PARAM[list_id])</onfocus>
+    <onfocus>RunScript(script.omegacoqui.helper,mode=widget_monitor&amp;list_id=$PARAM[list_id])</onfocus>
     <!-- <preloaditems>2</preloaditems> -->
   </include>
 

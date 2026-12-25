@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+	<!-- OmegaCoqui: Oro Neon, Negro & Verde -->
+	<color name="primary_background">FF121006</color>
+	<color name="secondary_background">801E1A0A</color>
+	<color name="dialog_tint">F00A0904</color>
+	<color name="dialog_bg">FF141108</color>
+	<color name="dialog_bg2">FF26200E</color>
+	<color name="button_focus">FFFFD700</color>
+	<color name="button_focus2">CCFFD700</color>
+	<color name="focused_text">FF0A0802</color>
+	<color name="unfocused_text">FFF0EEE0</color>
+	<color name="accent_color">FF39FF14</color>
+	<color name="selected">FF39FF14</color>
+	<color name="primary_content_panel_bg">FF1A1608</color>
+	<color name="background">FF050503</color>
+	<color name="bg_image">FF706B55</color>
+	<color name="bg_overlay">59000000</color>
+	<color name="black">FF000000</color>
+	<color name="white">FFF8F6EC</color>
+	<color name="grey">FFB5B098</color>
+	<color name="blue">FFFFD700</color>
+	<color name="red">FFFF4D4D</color>
+	<color name="text_shadow">88000000</color>
+	<color name="border_alpha">80FFD700</color>
+	<color name="disabled">45B0A880</color>
+	<color name="invalid">FFFF3333</color>
+</colors>
